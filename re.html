@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumix – Profile Dashboard</title>
+<style>
+  /* RESET & BASE */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    display: flex;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #a29bfe, #6c5ce7, #00cec9);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    color: #333;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 260px;
+    background: rgba(20, 20, 40, 0.85);
+    backdrop-filter: blur(15px);
+    border-right: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 0;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.2);
+  }
+
+  .sidebar h2 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+    color: #fff;
+  }
+
+  .menu {
+    width: 100%;
+  }
+
+  .menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 30px;
+    color: #ccc;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: 0.3s ease;
+    border-left: 4px solid transparent;
+  }
+
+  .menu a:hover {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border-left: 4px solid #00cec9;
+    padding-left: 40px;
+  }
+
+  .menu a span {
+    font-size: 1.2rem;
+  }
+
+  .locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* MAIN AREA */
+  .main {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .header {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    margin-bottom: 30px;
+    animation: fadeSlide 0.8s ease;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* PROFILE CARD */
+  .profile-card {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+    display: flex;
+    gap: 35px;
+    align-items: center;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .profile-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.25);
+  }
+
+  .avatar img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #00cec9;
+    box-shadow: 0 0 15px rgba(0, 206, 201, 0.6);
+    transition: 0.3s ease;
+  }
+
+  .avatar img:hover {
+    transform: scale(1.1) rotate(3deg);
+  }
+
+  .info {
+    flex: 1;
+  }
+
+  .info h3 {
+    color: #fff;
+    margin-bottom: 18px;
+    font-size: 1.4rem;
+  }
+
+  .info input {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.3s;
+    background: rgba(255,255,255,0.7);
+  }
+
+  .info input:focus {
+    background: #fff;
+    box-shadow: 0 0 6px rgba(0,206,201,0.4);
+  }
+
+  button {
+    background: linear-gradient(90deg, #6c5ce7, #00cec9);
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+  }
+
+  button:hover {
+    background: linear-gradient(90deg, #00cec9, #6c5ce7);
+    transform: scale(1.05);
+  }
+
+  /* FOOTER */
+  footer {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    color: #f0f0f0;
+    padding: 20px 30px;
+    margin-top: 40px;
+    border-radius: 12px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  footer p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+  }
+
+  .footer-links a:hover {
+    color: #00cec9;
+    text-decoration: underline;
+  }
+
+  /* RESPONSIVE DESIGN */
+  @media (max-width: 900px) {
+    body {
+      flex-direction: column;
+    }
+    .sidebar {
+      width: 100%;
+      flex-direction: row;
+      justify-content: space-around;
+      border-radius: 0;
+    }
+    .menu a {
+      padding: 10px;
+      font-size: 0.85rem;
+    }
+    .profile-card {
+      flex-direction: column;
+      text-align: center;
+    }
+    .avatar img {
+      width: 120px;
+      height: 120px;
+    }
+    .info input {
+      text-align: center;
+    }
+    footer {
+      flex-direction: column;
+      text-align: center;
+      gap: 8px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>Resumix</h2>
+    <div class="menu">
+      <a href="#"><span>💻</span> Software Engineer</a>
+      <a href="#"><span>🧠</span> Data Analyst</a>
+      <a href="#"><span>🛠</span> IT Support</a>
+      <a href="#"><span>📊</span> Business Analyst</a>
+      <a href="#"><span>🔐</span> Cybersecurity</a>
+      <a href="#" class="locked"><span>🔒</span> Project 1</a>
+      <a href="#" class="locked"><span>🔒</span> Project 2</a>
+      <a href="#" class="locked"><span>🔒</span> Project 3</a>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="header">
+      <h2>🌟 Premium Account</h2>
+      <p>Welcome back, Dhruvi! Enjoy all premium templates and unlimited downloads (PDF / Word).</p>
+    </div>
+
+    <div class="profile-card">
+      <div class="avatar">
+        <img src="https://i.pravatar.cc/150?img=47" alt="Profile Photo">
+      </div>
+
+      <div class="info">
+        <h3>Profile Information</h3>
+        <input type="text" placeholder="First Name" value="Dhruvi">
+        <input type="text" placeholder="Last Name" value="Maisuriya">
+        <input type="text" placeholder="City" value="Surat">
+        <input type="text" placeholder="Postal Code" value="395010">
+        <input type="email" placeholder="Email" value="dhruvi@gmail.com">
+        <input type="text" placeholder="Phone" value="+91 8596301578">
+        <input type="password" placeholder="Password" value="">
+        <button>💾 Save Profile</button>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 Resumix. All Rights Reserved.</p>
+      <div class="footer-links">
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Contact Us</a>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
